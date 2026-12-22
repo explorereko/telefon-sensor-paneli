@@ -1,0 +1,34 @@
+TELEFON SENSÖR PANELİ – PWA EK DOSYALARI
+
+Bu paket, mevcut index.html dosyanı değiştirmez. Mevcut çalışan index.html dosyanı depoda koru.
+
+1) Bu paketteki manifest.json, service-worker.js ve icon.svg dosyalarını GitHub deposunun ana dizinine (index.html ile aynı yere) yükle ve Commit changes yap.
+
+2) Mevcut index.html dosyasını GitHub'da açıp kalem (Edit) simgesine bas.
+
+3) <head> bölümünün içine, </head> satırından önce şu iki satırı ekle:
+
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#07111f">
+
+4) index.html dosyasında </body> satırından hemen önce şu kodu ekle:
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .catch((error) => console.error("Service worker kaydı başarısız:", error));
+  });
+}
+</script>
+
+5) Sayfanın altındaki Commit changes ile kaydet.
+
+6) Yayın güncellendikten sonra telefonda Chrome'da siteyi aç. Gerekirse Chrome > Ayarlar > Site ayarları > Depolanan veriler bölümünden yalnızca bu sitenin eski verilerini temizleyip sayfayı yeniden aç.
+
+7) Chrome menüsü > Uygulamayı yükle seçeneğini tekrar dene. Bazı Chrome sürümleri/cihazlarda SVG simgesi veya yükleme koşulları nedeniyle yine kısayol seçeneği çıkabilir.
+
+NOTLAR
+- Bu eklemeler PWA kurulum altyapısını sağlar; tarayıcı/cihazın yükleme ölçütlerini karşılayacağı garanti değildir.
+- Sensör izinleri uygulama ilk açıldığında ve kullanıcı etkileşimiyle istenmeye devam eder.
+- Service worker çevrimdışı önbellek sağlar; sensör verilerini sunucuya göndermez.

@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "Telefon Sensör Paneli",
+  "short_name": "Sensör Paneli",
+  "description": "Telefon sensörlerini canlı olarak görüntüleyen panel.",
+  "lang": "tr-TR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#07111f",
+  "theme_color": "#07111f",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
