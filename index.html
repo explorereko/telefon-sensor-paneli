@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="tr">
 <head>
+  <link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#07111f">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b1220">
@@ -176,5 +178,13 @@ function stop(){running=false;window.removeEventListener('devicemotion',onMotion
 $('start').addEventListener('click',start);$('stop').addEventListener('click',stop);$('refresh').addEventListener('click',()=>{refreshStatic();battery()});
 window.addEventListener('online',refreshStatic);window.addEventListener('offline',refreshStatic);
 refreshStatic();battery();
+</script>
+  <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .catch((error) => console.error("Service worker kaydı başarısız:", error));
+  });
+}
 </script>
 </body></html>
