@@ -1,190 +1,141 @@
 <!doctype html>
 <html lang="tr">
 <head>
-  <link rel="manifest" href="./manifest.json">
-<meta name="theme-color" content="#07111f">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b1220">
+<meta name="theme-color" content="#081321">
+<meta name="description" content="Telefon sensörlerini canlı ve görsel olarak görüntüleyen panel.">
+<link rel="manifest" href="./manifest.json">
 <title>Telefon Sensör Paneli</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1220;--panel:#142238;--muted:#91a6c1;--line:#2a3d58;--cyan:#5bd9e8;--green:#79e2b1;--amber:#ffc66d}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#173b58 0,transparent 34%),var(--bg);color:#edf5ff;font:15px system-ui,-apple-system,Segoe UI,sans-serif}
-header{padding:25px 18px 17px;max-width:1050px;margin:auto}h1{font-size:clamp(25px,5vw,35px);margin:0 0 5px;letter-spacing:-.7px}.sub{color:var(--muted);font-size:13px}
-main{max-width:1050px;margin:auto;padding:0 14px 36px}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:8px 0 12px}
-button{border:1px solid #38516e;background:#1a304a;color:#eef8ff;border-radius:12px;padding:11px 15px;font-weight:650;font-size:14px}button.primary{background:#087f91;border-color:#19a9bb}button:active{transform:scale(.98)}
-.status{color:var(--muted);font-size:12px;margin:0 0 15px;line-height:1.5}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
-.card{background:linear-gradient(145deg,rgba(26,43,65,.98),rgba(17,29,46,.98));border:1px solid var(--line);border-radius:17px;padding:15px;min-width:0;box-shadow:0 8px 24px #0002}
-.card h2{font-size:13px;color:#a9bdd6;margin:0 0 12px;font-weight:650;letter-spacing:.2px}.value{font-size:clamp(21px,5vw,30px);font-weight:750;letter-spacing:-.7px;overflow-wrap:anywhere}.unit{font-size:12px;color:var(--muted);font-weight:500;margin-left:3px}.detail{font-size:12px;color:var(--muted);margin-top:7px;line-height:1.5}
-.wide{grid-column:1/-1}.triplet{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.mini{background:#0c1929;border-radius:12px;padding:10px;min-width:0}.mini b{display:block;font-size:18px;overflow-wrap:anywhere}.mini span{font-size:11px;color:var(--muted)}
-.meter{height:7px;background:#263a52;border-radius:9px;overflow:hidden;margin-top:10px}.meter i{display:block;height:100%;background:linear-gradient(90deg,#48c6d9,#78e4b2);width:0%}
-table{width:100%;border-collapse:collapse;font-size:12px}td{padding:8px 2px;border-bottom:1px solid #263950}td:first-child{color:var(--muted)}td:last-child{text-align:right;font-variant-numeric:tabular-nums}
-.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#63748a;margin-right:7px}.dot.on{background:var(--green);box-shadow:0 0 8px #79e2b188}
-.note{background:#10283a;border:1px solid #24506a;border-radius:14px;padding:13px;color:#b8d5e6;font-size:12px;line-height:1.55;margin-top:13px}
-footer{text-align:center;color:#7188a5;font-size:11px;padding:20px}
-@media(min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.wide{grid-column:span 2}.full{grid-column:1/-1}}
-@media(max-width:380px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}.triplet{gap:5px}.mini{padding:8px}.mini b{font-size:16px}}
+:root{color-scheme:dark;--bg:#081321;--panel:#102137;--panel2:#142b43;--line:#28425e;--text:#edf6ff;--muted:#9eb3c9;--cyan:#56d9e8;--blue:#78aaff;--green:#65d6a5;--amber:#ffc477;--red:#ff7f88}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#1c4260 0,#0b1b2d 42%,var(--bg) 78%);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);min-height:100vh}
+header{max-width:1120px;margin:auto;padding:27px 18px 13px}h1{font-size:clamp(26px,5vw,38px);line-height:1.12;letter-spacing:-1px;margin:0 0 8px}header p{color:var(--muted);margin:0}
+main{max-width:1120px;margin:auto;padding:10px 16px 42px}.topbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:8px 0 18px}
+button{border:0;border-radius:12px;padding:11px 17px;background:linear-gradient(135deg,#218ca9,#315fc2);color:white;font-weight:750;font-size:14px;cursor:pointer;box-shadow:0 5px 18px #1675a333}
+button.alt{background:#1a3049;border:1px solid var(--line);box-shadow:none}.status{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.card{background:linear-gradient(145deg,rgba(20,42,65,.97),rgba(13,29,47,.98));border:1px solid var(--line);border-radius:20px;padding:17px;box-shadow:0 12px 30px #0002;min-width:0;overflow:hidden}
+.card h2{font-size:16px;margin:0 0 12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pill{font-size:10px;letter-spacing:.3px;text-transform:uppercase;padding:4px 8px;border-radius:30px;background:#263a50;color:#b5c5d6;white-space:nowrap}.pill.good{background:#164536;color:#a8f0ce}.pill.bad{background:#4a3035;color:#ffc0c4}
+.muted{color:var(--muted);font-size:12px}.big{font-size:29px;font-weight:800;letter-spacing:-.8px;font-variant-numeric:tabular-nums}.unit{font-size:12px;color:var(--muted);font-weight:500}
+.rowline{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #ffffff0d;font-variant-numeric:tabular-nums}.rowline:last-child{border:0}
+.compass-wrap{display:grid;place-items:center;padding:3px 0 8px}.compass{width:min(66vw,238px);aspect-ratio:1;border-radius:50%;position:relative;border:2px solid #6685a2;background:radial-gradient(circle,#1b3854 0 56%,#112941 57% 100%);box-shadow:inset 0 0 0 7px #ffffff08,0 0 32px #0005}
+.compass:before{content:"";position:absolute;inset:13px;border:1px solid #ffffff20;border-radius:50%}.compass:after{content:"";position:absolute;inset:29px;border:1px dashed #ffffff16;border-radius:50%}
+.ticks{position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(from 0deg,#9eb4c8 0deg 1deg,transparent 1deg 6deg);mask:radial-gradient(circle,transparent 0 78%,#000 79% 83%,transparent 84%)}
+.cardinal{position:absolute;font-weight:850;font-size:13px;z-index:2}.n{top:13px;left:50%;transform:translateX(-50%);color:#ff858b}.e{right:14px;top:50%;transform:translateY(-50%)}.s{bottom:13px;left:50%;transform:translateX(-50%)}.w{left:14px;top:50%;transform:translateY(-50%)}
+.compass-needle{position:absolute;inset:0;display:grid;place-items:center;z-index:3;transition:transform .16s ease-out}.needle-n{position:absolute;width:0;height:0;border-left:10px solid transparent;border-right:10px solid transparent;border-bottom:83px solid #ff727e;transform:translateY(-34px);filter:drop-shadow(0 2px 5px #0008)}
+.needle-s{position:absolute;width:0;height:0;border-left:10px solid transparent;border-right:10px solid transparent;border-top:72px solid #dceaff;transform:translateY(36px)}
+.compass-pin{position:absolute;width:16px;height:16px;background:#f5fbff;border:4px solid #426581;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4}
+.compass-read{text-align:center}.compass-read .big{font-size:26px}
+.sensor-visual{height:142px;border-radius:15px;position:relative;background:linear-gradient(135deg,#122b43,#1b3c58);overflow:hidden;margin:8px 0 13px}
+.sensor-visual:before,.sensor-visual:after{content:"";position:absolute;background:#ffffff25}.sensor-visual:before{left:50%;top:0;bottom:0;width:1px}.sensor-visual:after{top:50%;left:0;right:0;height:1px}
+.axis-dot{position:absolute;left:50%;top:50%;width:20px;height:20px;border-radius:50%;background:var(--cyan);border:3px solid #d6fbff;box-shadow:0 0 20px #56d9e8aa;transform:translate(-50%,-50%);transition:left .12s,top .12s}
+.axis-label{position:absolute;font-size:10px;color:#9fb4ca}.axis-label.x{right:9px;top:calc(50% + 5px)}.axis-label.y{left:calc(50% + 7px);top:7px}
+.meter{display:grid;grid-template-columns:18px 1fr 62px;gap:8px;align-items:center;margin:9px 0;color:var(--muted);font-size:12px}
+.meter-track{height:9px;background:#263e56;border-radius:20px;overflow:hidden}.meter-fill{height:100%;width:0;border-radius:20px;background:linear-gradient(90deg,#4c9bdb,#5de0c1);transition:width .12s}
+.gyro-stage{height:168px;display:grid;place-items:center;position:relative;margin:0 0 8px;border-radius:15px;background:radial-gradient(circle,#1b3a57,#11263d 70%);overflow:hidden}
+.gyro-orbit{width:130px;height:130px;border:1px solid #6283a055;border-radius:50%;position:absolute;transform:rotateX(62deg);box-shadow:0 0 0 18px #ffffff05,0 0 0 38px #ffffff03}
+.gyro-ring{width:116px;height:116px;border:2px solid #66cfe0;border-radius:50%;position:absolute;transform:rotateX(62deg) rotateZ(0deg);box-shadow:0 0 16px #56d9e833;transition:transform .15s}
+.gyro-ring:before{content:"";position:absolute;left:50%;top:-7px;width:12px;height:12px;border-radius:50%;background:#ffc477;box-shadow:0 0 12px #ffc477}
+.gyro-axis{position:absolute;width:2px;height:116px;background:linear-gradient(transparent,#8daeff,transparent);transform:rotate(35deg);opacity:.8}
+.gyro-core{width:25px;height:25px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e9ffff,#4bc7dc 45%,#24658a);box-shadow:0 0 22px #56d9e888;z-index:2}
+.gyro-caption{position:absolute;bottom:9px;left:12px;right:12px;text-align:center;color:#a9bfd4;font-size:10px}
+.gyro-values{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.gyro-value{background:#ffffff08;border:1px solid #ffffff0c;border-radius:12px;padding:8px;text-align:center}.gyro-value b{display:block;font-size:17px;font-variant-numeric:tabular-nums}.gyro-value span{font-size:10px;color:var(--muted)}
+.metric{display:flex;align-items:center;gap:14px}.metric-icon{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;background:#ffffff0b;border:1px solid #ffffff12;font-size:23px}
+.note{font-size:11px;color:#bdcddd;background:#172e45;border-left:3px solid var(--amber);padding:10px 11px;border-radius:8px;margin-top:12px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:25px 8px}
+@media(min-width:760px){.wide{grid-column:span 2}}
 </style>
 </head>
 <body>
-<header>
-  <h1>Telefon Sensör Paneli</h1>
-  <div class="sub">Cihazının canlı sensörleri ve sistem bilgileri · Veriler cihazında kalır</div>
-</header>
+<header><h1>Telefon Sensör Paneli</h1><p>Cihazının algıladıklarını canlı grafiklerle keşfet.</p></header>
 <main>
-  <div class="toolbar">
-    <button class="primary" id="start">Sensörleri başlat</button>
-    <button id="stop">Durdur</button>
-    <button id="refresh">Bilgileri yenile</button>
-  </div>
-  <p class="status" id="status"><span class="dot"></span>Beklemede. Hareket ve yön sensörleri için “Sensörleri başlat” düğmesine dokun.</p>
-  <section class="grid">
-    <article class="card">
-      <h2>HAREKET · İVMEÖLÇER</h2>
-      <div class="triplet">
-        <div class="mini"><b id="ax">—</b><span>X · m/s²</span></div>
-        <div class="mini"><b id="ay">—</b><span>Y · m/s²</span></div>
-        <div class="mini"><b id="az">—</b><span>Z · m/s²</span></div>
-      </div><div class="detail" id="accNote">DeviceMotion verisi bekleniyor</div>
-    </article>
-    <article class="card">
-      <h2>DÖNÜŞ · JİROSKOP</h2>
-      <div class="triplet">
-        <div class="mini"><b id="gx">—</b><span>α · °/s</span></div>
-        <div class="mini"><b id="gy">—</b><span>β · °/s</span></div>
-        <div class="mini"><b id="gz">—</b><span>γ · °/s</span></div>
-      </div><div class="detail">Tarayıcının sunduğu dönme hızı değerleri</div>
-    </article>
-    <article class="card">
-      <h2>CİHAZ YÖNÜ · PUSULA</h2>
-      <div class="value" id="heading">—<span class="unit">°</span></div>
-      <div class="detail">Kuzey referanslı yön (destekleniyorsa)</div>
-      <div class="meter"><i id="compassBar"></i></div>
-      <div class="detail" id="orientation">α — · β — · γ —</div>
-    </article>
-    <article class="card">
-      <h2>PİL DURUMU</h2>
-      <div class="value" id="battery">—</div>
-      <div class="meter"><i id="batteryBar"></i></div>
-      <div class="detail" id="batteryInfo">Pil API'si destekleniyorsa gösterilir</div>
-    </article>
-    <article class="card">
-      <h2>AĞ BAĞLANTISI</h2>
-      <div class="value" id="network">—</div>
-      <div class="detail" id="networkInfo">Bağlantı türü ve tahmini hız</div>
-    </article>
-    <article class="card">
-      <h2>EKRAN</h2>
-      <div class="value" id="screen">—</div>
-      <div class="detail" id="screenInfo">Piksel oranı ve yön</div>
-    </article>
-    <article class="card wide">
-      <h2>KONUM · GPS</h2>
-      <div class="value" id="location">İzin bekleniyor</div>
-      <div class="triplet" style="margin-top:10px">
-        <div class="mini"><b id="lat">—</b><span>Enlem</span></div>
-        <div class="mini"><b id="lon">—</b><span>Boylam</span></div>
-        <div class="mini"><b id="accuracy">—</b><span>Hassasiyet</span></div>
-      </div>
-      <div class="detail" id="altitude">Konum almak için başlat düğmesine basıp tarayıcı iznini onayla.</div>
-    </article>
-    <article class="card">
-      <h2>ORTAM IŞIĞI</h2>
-      <div class="value" id="light">—</div>
-      <div class="detail" id="lightInfo">Ambient Light Sensor desteklenirse lux değeri</div>
-    </article>
-    <article class="card">
-      <h2>YAKINLIK SENSÖRÜ</h2>
-      <div class="value" id="proximity">—</div>
-      <div class="detail">Tarayıcılar genellikle bu sensörü web sayfalarına açmaz.</div>
-    </article>
-    <article class="card full">
-      <h2>ALGILANAN TARAYICI / CİHAZ BİLGİLERİ</h2>
-      <table>
-        <tr><td>İşletim sistemi / platform</td><td id="platform">—</td></tr>
-        <tr><td>Tarayıcı tanımı</td><td id="ua">—</td></tr>
-        <tr><td>Dil</td><td id="lang">—</td></tr>
-        <tr><td>Çekirdek sayısı</td><td id="cores">—</td></tr>
-        <tr><td>Dokunmatik temas noktası</td><td id="touch">—</td></tr>
-        <tr><td>Ekran yenileme / renk</td><td id="display">—</td></tr>
-        <tr><td>Çevrimiçi durumu</td><td id="online">—</td></tr>
-      </table>
-    </article>
+ <div class="topbar"><button id="startBtn">Sensörleri başlat</button><button class="alt" id="locBtn">Konumu al</button><span class="status" id="mainStatus">Sensörleri kullanmak için başlat düğmesine dokun.</span></div>
+ <div class="grid">
+  <section class="card"><h2>Pusula <span class="pill" id="compassState">Bekliyor</span></h2>
+   <div class="compass-wrap"><div class="compass"><div class="ticks"></div><span class="cardinal n">N</span><span class="cardinal e">E</span><span class="cardinal s">S</span><span class="cardinal w">W</span><div class="compass-needle" id="needle"><i class="needle-n"></i><i class="needle-s"></i></div><div class="compass-pin"></div></div></div>
+   <div class="compass-read"><div class="big" id="heading">—°</div><div class="muted" id="direction">Kuzey yönü yukarıda</div></div>
+   <p class="muted">Telefonu yatay tutup yavaşça döndür. Kırmızı uç kuzeyi gösterir.</p>
   </section>
-  <div class="note"><b>Bilmen gereken:</b> Web tarayıcıları güvenlik nedeniyle telefondaki her sensöre erişemez. Bu panel; tarayıcının izin verdiği ivmeölçer, yön/jyro, konum, pil ve ağ verilerini gösterir. Yakınlık, barometre, parmak izi, kamera içi sensörler ve bazı donanım sensörleri web sayfasına kapalı olabilir. Sensör erişimi telefona ve tarayıcıya göre değişir. Konum yalnızca sen izin verirsen alınır; hiçbir veri bir sunucuya gönderilmez.</div>
+  <section class="card"><h2>İvmeölçer <span class="pill" id="accState">Bekliyor</span></h2>
+   <div class="sensor-visual"><span class="axis-label x">X</span><span class="axis-label y">Y</span><div class="axis-dot" id="accDot"></div></div>
+   <div class="meter"><span>X</span><div class="meter-track"><div class="meter-fill" id="barx"></div></div><b id="ax">—</b></div>
+   <div class="meter"><span>Y</span><div class="meter-track"><div class="meter-fill" id="bary"></div></div><b id="ay">—</b></div>
+   <div class="meter"><span>Z</span><div class="meter-track"><div class="meter-fill" id="barz"></div></div><b id="az">—</b></div>
+   <p class="muted">İvmeölçer doğrusal hareketi ve yerçekimi etkisini algılar. Nokta X-Y düzlemindeki değişimi temsil eder.</p>
+  </section>
+  <section class="card"><h2>Jiroskop <span class="pill" id="gyroState">Bekliyor</span></h2>
+   <div class="gyro-stage"><div class="gyro-orbit"></div><div class="gyro-ring" id="gyroRing"></div><div class="gyro-axis"></div><div class="gyro-core"></div><div class="gyro-caption">Dönüş hareketi • görsel gösterim</div></div>
+   <div class="gyro-values"><div class="gyro-value"><b id="gx">—</b><span>X / β · °/s</span></div><div class="gyro-value"><b id="gy">—</b><span>Y / γ · °/s</span></div><div class="gyro-value"><b id="gz">—</b><span>Z / α · °/s</span></div></div>
+   <p class="muted">Jiroskop telefonun kendi eksenleri etrafındaki dönme hızını ölçer. Telefonu çevirince halkadaki işaret ve sayılar değişir. Değerler filtrelenerek saniyede yaklaşık 5 kez yenilenir.</p>
+  </section>
+  <section class="card"><h2>Barometre <span class="pill" id="pressureState">Kontrol</span></h2><div class="metric"><div class="metric-icon">◉</div><div><div class="big" id="pressure">—</div><div class="unit">Basınç sensörü verisi</div></div></div><p class="muted" id="pressureNote">Tarayıcı desteği kontrol ediliyor.</p></section>
+  <section class="card"><h2>Ortam ışığı <span class="pill" id="lightState">Kontrol</span></h2><div class="metric"><div class="metric-icon">☼</div><div><div class="big" id="light">—</div><div class="unit">lux</div></div></div><p class="muted" id="lightNote">Ortam aydınlığı sensörü kontrol ediliyor.</p></section>
+  <section class="card"><h2>Yakınlık <span class="pill" id="proxState">Kontrol</span></h2><div class="metric"><div class="metric-icon">◉</div><div><div class="big" id="proximity">—</div><div class="unit">Yakın / uzak durumu</div></div></div><p class="muted" id="proxNote">Tarayıcı erişimi kontrol ediliyor.</p></section>
+  <section class="card"><h2>Sıcaklık <span class="pill" id="tempState">Kontrol</span></h2><div class="metric"><div class="metric-icon">♨</div><div><div class="big" id="temperature">—</div><div class="unit">°C · ortam sıcaklığı</div></div></div><p class="muted" id="tempNote">Ortam sıcaklığı sensörü aranıyor.</p><div class="note">Pil veya işlemci sıcaklığı ortam sıcaklığı değildir; bunların yerine tahmini değer gösterilmez.</div></section>
+  <section class="card"><h2>Konum / GPS <span class="pill" id="gpsState">Bekliyor</span></h2><div class="rowline"><span>Enlem</span><b id="lat">—</b></div><div class="rowline"><span>Boylam</span><b id="lon">—</b></div><div class="rowline"><span>Doğruluk</span><b id="accuracy">—</b></div></section>
+  <section class="card"><h2>Pil <span class="pill" id="batteryState">Kontrol</span></h2><div class="metric"><div class="metric-icon">▰</div><div><div class="big" id="battery">—</div><div class="unit" id="batteryNote">Pil bilgisi</div></div></div></section>
+  <section class="card"><h2>Bağlantı</h2><div class="rowline"><span>Bağlantı türü</span><b id="network">—</b></div><div class="rowline"><span>İnternet</span><b id="online">—</b></div></section>
+  <section class="card"><h2>Ekran / Tarayıcı</h2><div class="rowline"><span>Ekran çözünürlüğü</span><b id="screen">—</b></div><div class="rowline"><span>Tarayıcı</span><b id="browser">—</b></div></section>
+ </div>
+ <footer>Bu panel yalnızca tarayıcının erişebildiği verileri gösterir. Sensör verileri sunucuya gönderilmez. Donanım, Android sürümü ve tarayıcı desteği nedeniyle bazı bölümler kullanılamayabilir.</footer>
 </main>
-<footer>Telefon Sensör Paneli · Tek dosyalık web uygulaması</footer>
 <script>
 const $=id=>document.getElementById(id);
-let watchId=null, running=false, sensorObjects=[];
-const fmt=(v,d=2)=>Number.isFinite(v)?v.toFixed(d):'—';
-function setStatus(s,on=false){$('status').innerHTML='<span class="dot '+(on?'on':'')+'"></span>'+s}
-function set(id,v){$(id).textContent=v}
-function refreshStatic(){
- set('platform',navigator.userAgentData?.platform||navigator.platform||'Bilinmiyor');
- set('ua',navigator.userAgent);
- set('lang',navigator.language||'—');
- set('cores',navigator.hardwareConcurrency??'Tarayıcı gizliyor');
- set('touch',navigator.maxTouchPoints??'—');
- set('display',`${screen.colorDepth||'—'} bit · DPR ${devicePixelRatio||1}`);
- set('online',navigator.onLine?'Bağlı':'Çevrimdışı');
- set('screen',`${screen.width} × ${screen.height}`);
- set('screenInfo',`Görünür alan: ${innerWidth} × ${innerHeight} · ${screen.orientation?.type||'yön bilgisi yok'}`);
- const c=navigator.connection;
- set('network',navigator.onLine?(c?.effectiveType||'Bağlı'):'Çevrimdışı');
- set('networkInfo',c?`Tahmini indirme ${c.downlink} Mbps · RTT ${c.rtt} ms · ${c.saveData?'Veri tasarrufu açık':'Veri tasarrufu kapalı'}`:'Ağ ayrıntıları tarayıcı tarafından sunulmuyor');
-}
-async function battery(){
- if(!navigator.getBattery){set('battery','Desteklenmiyor');set('batteryInfo','Bu tarayıcı pil API’sini sunmuyor');return}
- try{const b=await navigator.getBattery();const upd=()=>{let p=Math.round(b.level*100);set('battery',p+'%');$('batteryBar').style.width=p+'%';set('batteryInfo',(b.charging?'Şarj oluyor':'Şarj olmuyor')+(b.chargingTime!==Infinity?' · Doluma '+Math.round(b.chargingTime/60)+' dk':'') )};upd();b.addEventListener('levelchange',upd);b.addEventListener('chargingchange',upd)}catch(e){set('battery','Erişim yok')}
-}
-function onMotion(e){
+function tag(id,t,ok=null){const e=$(id);e.textContent=t;e.className='pill'+(ok===true?' good':ok===false?' bad':'')}
+const f=(v,n=1)=>Number.isFinite(v)?v.toFixed(n):'—';
+function dir(d){return ['Kuzey','Kuzeydoğu','Doğu','Güneydoğu','Güney','Güneybatı','Batı','Kuzeybatı'][Math.round(d/45)%8]}
+function compass(d){d=(d+360)%360;$('needle').style.transform=`rotate(${-d}deg)`;$('heading').textContent=f(d,0)+'°';$('direction').textContent=dir(d);tag('compassState','Aktif',true)}
+let raw={x:0,y:0,z:0},smooth={x:0,y:0,z:0},lastPaint=0,ringAngle=0;
+function motion(e){
  const a=e.accelerationIncludingGravity||e.acceleration;
- if(a){set('ax',fmt(a.x));set('ay',fmt(a.y));set('az',fmt(a.z));set('accNote',e.acceleration?'Yerçekimi hariç ivme':'Yerçekimi dahil ivme')}
- const r=e.rotationRate;if(r){set('gx',fmt(r.alpha));set('gy',fmt(r.beta));set('gz',fmt(r.gamma))}
+ if(a&&[a.x,a.y,a.z].some(Number.isFinite)){
+  const x=a.x||0,y=a.y||0,z=a.z||0;
+  $('ax').textContent=f(x)+' m/s²';$('ay').textContent=f(y)+' m/s²';$('az').textContent=f(z)+' m/s²';
+  $('barx').style.width=Math.min(100,Math.abs(x)/20*100)+'%';$('bary').style.width=Math.min(100,Math.abs(y)/20*100)+'%';$('barz').style.width=Math.min(100,Math.abs(z)/20*100)+'%';
+  $('accDot').style.left=(50+Math.max(-1,Math.min(1,x/10))*42)+'%';$('accDot').style.top=(50-Math.max(-1,Math.min(1,y/10))*42)+'%';tag('accState','Aktif',true);
+ }
+ const r=e.rotationRate;if(r){raw={x:r.beta||0,y:r.gamma||0,z:r.alpha||0}}
 }
-function onOrientation(e){
- set('orientation',`α ${fmt(e.alpha,1)}° · β ${fmt(e.beta,1)}° · γ ${fmt(e.gamma,1)}°`);
- let h=e.webkitCompassHeading;
- if(!Number.isFinite(h)&&Number.isFinite(e.alpha))h=(360-e.alpha)%360;
- if(Number.isFinite(h)){set('heading',fmt(h,0));$('compassBar').style.width=(h/360*100)+'%'}
+function orientation(e){let d=Number.isFinite(e.webkitCompassHeading)?e.webkitCompassHeading:Number.isFinite(e.alpha)?360-e.alpha:null;if(d!==null)compass(d)}
+function animate(){
+ const k=.18;for(const a of ['x','y','z'])smooth[a]+=((raw[a]||0)-smooth[a])*k;
+ const now=performance.now();if(now-lastPaint>200){
+  $('gx').textContent=f(smooth.x);$('gy').textContent=f(smooth.y);$('gz').textContent=f(smooth.z);
+  const speed=Math.hypot(smooth.x,smooth.y,smooth.z);ringAngle=(ringAngle+Math.min(speed,90)*.08)%360;
+  $('gyroRing').style.transform=`rotateX(${62+Math.max(-25,Math.min(25,smooth.x))}deg) rotateY(${Math.max(-35,Math.min(35,smooth.y))}deg) rotateZ(${ringAngle}deg)`;
+  if(speed>0.5)tag('gyroState','Hareket algılanıyor',true);
+  lastPaint=now;
+ }requestAnimationFrame(animate)
 }
 async function start(){
- if(running)return;running=true;setStatus('Sensörler etkinleştiriliyor…',true);
+ $('mainStatus').textContent='Sensör izinleri kontrol ediliyor…';
  try{
-  if(typeof DeviceMotionEvent!=='undefined'&&typeof DeviceMotionEvent.requestPermission==='function'){
-   const p=await DeviceMotionEvent.requestPermission();if(p!=='granted')throw Error('Hareket sensörü izni verilmedi');
-  }
-  if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){
-   const p=await DeviceOrientationEvent.requestPermission();if(p!=='granted')setStatus('Yön sensörü izni verilmedi; diğer sensörler deneniyor',true);
-  }
-  window.addEventListener('devicemotion',onMotion);window.addEventListener('deviceorientation',onOrientation);
-  if('geolocation'in navigator){
-   watchId=navigator.geolocation.watchPosition(pos=>{
-    const c=pos.coords;set('location','Konum alındı');set('lat',fmt(c.latitude,5));set('lon',fmt(c.longitude,5));set('accuracy',Math.round(c.accuracy)+' m');set('altitude',`Rakım: ${c.altitude==null?'sunulmuyor':fmt(c.altitude,1)+' m'} · Hız: ${c.speed==null?'sunulmuyor':fmt(c.speed,1)+' m/s'} · Yön: ${c.heading==null?'sunulmuyor':fmt(c.heading,0)+'°'}`);
-   },err=>set('location',({1:'Konum izni reddedildi',2:'Konum bulunamadı',3:'Konum isteği zaman aşımına uğradı'})[err.code]||'Konum alınamadı'),{enableHighAccuracy:true,maximumAge:1000,timeout:12000});
-  }
-  // Generic Sensor API: browser/OS support varies.
-  for(const [Ctor,ids] of [[window.Accelerometer,['ax','ay','az']],[window.Gyroscope,['gx','gy','gz']]]){
-   if(Ctor){try{const s=new Ctor({frequency:10});s.addEventListener('reading',()=>{if(Ctor===window.Accelerometer){set('ax',fmt(s.x));set('ay',fmt(s.y));set('az',fmt(s.z))}else{set('gx',fmt(s.x));set('gy',fmt(s.y));set('gz',fmt(s.z))}});s.start();sensorObjects.push(s)}catch(e){}}
-  }
-  if(window.AmbientLightSensor){try{const s=new AmbientLightSensor();s.addEventListener('reading',()=>{set('light',fmt(s.illuminance,0)+' lux');set('lightInfo','Ortam aydınlığı')});s.start();sensorObjects.push(s)}catch(e){set('light','İzin / destek yok')}}
-  else set('light','Desteklenmiyor');
-  if(!('DeviceMotionEvent'in window))set('accNote','Bu tarayıcı hareket sensörünü sunmuyor');
-  setStatus('Canlı sensör verileri okunuyor. Cihazı hafifçe hareket ettir.',true);
- }catch(err){running=false;setStatus(err.message||'Sensörler başlatılamadı. HTTPS bağlantısı ve izinleri kontrol et.')}
+  if(typeof DeviceMotionEvent!=='undefined'&&typeof DeviceMotionEvent.requestPermission==='function'){if(await DeviceMotionEvent.requestPermission()!=='granted')throw Error('Hareket sensörü izni verilmedi.')}
+  if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){if(await DeviceOrientationEvent.requestPermission()!=='granted')throw Error('Yön sensörü izni verilmedi.')}
+  window.addEventListener('devicemotion',motion);window.addEventListener('deviceorientation',orientation);
+  $('mainStatus').textContent='Dinleme açık. Telefonu yavaşça hareket ettir.';
+  tag('accState','Veri bekliyor');tag('gyroState','Veri bekliyor');
+  if(!window.DeviceMotionEvent){tag('accState','Destek yok',false);tag('gyroState','Destek yok',false)}
+  if(!window.DeviceOrientationEvent)tag('compassState','Destek yok',false);
+ }catch(e){$('mainStatus').textContent=e.message||'Sensör izni alınamadı.'}
 }
-function stop(){running=false;window.removeEventListener('devicemotion',onMotion);window.removeEventListener('deviceorientation',onOrientation);if(watchId!==null)navigator.geolocation.clearWatch(watchId);watchId=null;sensorObjects.forEach(s=>{try{s.stop()}catch(e){}});sensorObjects=[];setStatus('Sensör okuma durduruldu.')}
-$('start').addEventListener('click',start);$('stop').addEventListener('click',stop);$('refresh').addEventListener('click',()=>{refreshStatic();battery()});
-window.addEventListener('online',refreshStatic);window.addEventListener('offline',refreshStatic);
-refreshStatic();battery();
-</script>
-  <script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./service-worker.js")
-      .catch((error) => console.error("Service worker kaydı başarısız:", error));
-  });
+$('startBtn').addEventListener('click',start);requestAnimationFrame(animate);
+function sensor(api,state,value,note,fn){
+ if(!(api in window)){tag(state,'Destek yok',false);$(note).textContent='Bu tarayıcı bu sensör API’sini sunmuyor. Donanımda sensör olsa bile web sayfası erişemeyebilir.';return}
+ try{const s=new window[api]({frequency:1});s.addEventListener('reading',()=>fn(s));s.addEventListener('error',e=>{tag(state,'Erişim yok',false);$(note).textContent=e.error?.message||'Sensör başlatılamadı.'});s.start();tag(state,'Başlatılıyor')}
+ catch(e){tag(state,'Erişim yok',false);$(note).textContent='Tarayıcı/işletim sistemi erişimi engelledi: '+(e.message||'uyumluluk veya izin sorunu')}
 }
+sensor('AmbientLightSensor','lightState','light','lightNote',s=>{$('light').textContent=f(s.illuminance,0);$('lightNote').textContent='Ölçülen ortam aydınlığı.';tag('lightState','Aktif',true)});
+sensor('PressureSensor','pressureState','pressure','pressureNote',s=>{if(Number.isFinite(s.pressure)){$('pressure').textContent=f(s.pressure,2);$('pressureNote').textContent='Tarayıcının sağladığı ham değer; birim API uygulamasına göre doğrulanmalı.';tag('pressureState','Aktif',true)}});
+sensor('ProximitySensor','proxState','proximity','proxNote',s=>{$('proximity').textContent=s.near?'Yakında':'Uzakta';$('proxNote').textContent='Yakınlık durumu.';tag('proxState','Aktif',true)});
+sensor('AmbientTemperatureSensor','tempState','temperature','tempNote',s=>{$('temperature').textContent=f(s.temperature,1);$('tempNote').textContent='Ortam sıcaklığı sensöründen alınan değer.';tag('tempState','Aktif',true)});
+$('locBtn').addEventListener('click',()=>{if(!navigator.geolocation){tag('gpsState','Destek yok',false);return}tag('gpsState','İzin bekleniyor');navigator.geolocation.getCurrentPosition(p=>{$('lat').textContent=f(p.coords.latitude,6);$('lon').textContent=f(p.coords.longitude,6);$('accuracy').textContent=f(p.coords.accuracy,0)+' m';tag('gpsState','Alındı',true)},e=>{tag('gpsState','Hata',false);$('accuracy').textContent=e.message},{enableHighAccuracy:true,timeout:12000})});
+if(navigator.getBattery){navigator.getBattery().then(b=>{const draw=()=>{$('battery').textContent=Math.round(b.level*100)+'%';$('batteryNote').textContent=b.charging?'Şarj oluyor':'Şarjda değil';tag('batteryState','Aktif',true)};draw();b.addEventListener('levelchange',draw);b.addEventListener('chargingchange',draw)}).catch(()=>tag('batteryState','Erişim yok',false))}else tag('batteryState','Destek yok',false);
+const c=navigator.connection||navigator.mozConnection||navigator.webkitConnection;$('network').textContent=c?(c.effectiveType||c.type||'Bilinmiyor'):'Tarayıcı API yok';$('online').textContent=navigator.onLine?'Bağlı':'Çevrimdışı';window.addEventListener('online',()=>$('online').textContent='Bağlı');window.addEventListener('offline',()=>$('online').textContent='Çevrimdışı');
+$('screen').textContent=screen.width+' × '+screen.height+' / '+(devicePixelRatio||1)+'x';$('browser').textContent=navigator.userAgent.includes('SamsungBrowser')?'Samsung Internet':navigator.userAgent.includes('Chrome')?'Chrome':'Tarayıcı';
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(console.warn));
 </script>
-</body></html>
+</body>
+</html>
